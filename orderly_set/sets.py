@@ -1097,7 +1097,8 @@ class SortedSet:
         result = self.set_ & other
         return SortedSet(set_=result)
 
-    intersection = __and__
+    def intersection(self, *others):
+        return SortedSet(set_=self.set_.intersection(*others))
 
     __rand__ = __and__
 
@@ -1113,14 +1114,18 @@ class SortedSet:
         result = self.set_ | other
         return SortedSet(set_=result)
 
-    union = __ror__ = __or__
+    __ror__ = __or__
+
+    def union(self, *others):
+        return SortedSet(set_=self.set_.union(*others))
 
     def __sub__(self, other):
         # Difference
         result = self.set_ - other
         return SortedSet(set_=result)
 
-    difference = __sub__
+    def difference(self, *others):
+        return SortedSet(set_=self.set_.difference(*others))
 
     def difference_update(self, *sets):
         self._sorted = None

@@ -127,3 +127,11 @@ def test_sortedset_intersection_update_resets_cache():
     list(s)
     s &= [2, 3]
     assert list(s) == [2, 3]
+
+
+def test_sortedset_multi_arg_ops():
+    from orderly_set import SortedSet
+    s = SortedSet([1, 2, 3, 4])
+    assert list(s.union([5], [0])) == [0, 1, 2, 3, 4, 5]
+    assert list(s.difference([1], [4])) == [2, 3]
+    assert list(s.intersection([1, 2, 3], [2, 3, 9])) == [2, 3]
