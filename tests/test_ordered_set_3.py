@@ -119,3 +119,11 @@ def test_typing_mypy(set_t, do_assert: bool = True):
 
 if __name__ == "__main__":
     test_typing_mypy(False)
+
+
+def test_sortedset_intersection_update_resets_cache():
+    from orderly_set import SortedSet
+    s = SortedSet([1, 2, 3])
+    list(s)
+    s &= [2, 3]
+    assert list(s) == [2, 3]

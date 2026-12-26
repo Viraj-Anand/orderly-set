@@ -1102,6 +1102,7 @@ class SortedSet:
     __rand__ = __and__
 
     def intersection_update(self, other):
+        self._sorted = None
         self.set_.intersection_update(other)
         return self
 
